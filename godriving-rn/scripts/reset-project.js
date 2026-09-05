@@ -24,6 +24,7 @@ export default function Index() {
       <Text>Edit src/app/index.tsx to edit this screen.</Text>
     </View>
   );
+};
 
 const styles = StyleSheet.create({
   container: {
@@ -38,6 +39,7 @@ const layoutContent = `import { Stack } from "expo-router";
 
 export default function RootLayout() {
   return <Stack />;
+};
 
 `;
 
