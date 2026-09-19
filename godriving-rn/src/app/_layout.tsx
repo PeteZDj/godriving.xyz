@@ -56,6 +56,7 @@ export default function RootLayout() {
             <Stack.Screen name="partner" />
             <Stack.Screen name="downloads" />
             <Stack.Screen name="login" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="auth" options={{ animation: 'none' }} />
           </Stack>
         </GoDrivingProvider>
       </SafeAreaProvider>

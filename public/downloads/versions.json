@@ -1,0 +1,12 @@
+{
+  "apps": {
+    "godriving": {
+      "versionCode": 3,
+      "versionName": "1.2.0",
+      "apkUrl": "https://godriving.xyz/downloads/godriving-1.2.0.apk",
+      "notes": "Fix Google Sign-in on mobile and deep link routing.",
+      "mandatory": true,
+      "sizeMB": 67.2
+    }
+  }
+}

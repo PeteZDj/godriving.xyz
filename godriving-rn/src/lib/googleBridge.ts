@@ -18,20 +18,22 @@ export interface GoogleBridgeResult {
   country?: string;
 }
 
-/** Opens the site's Google sign-in bridge in a secure browser tab and resolves
- * the profile/token returned via the app's deep-link scheme. Returns null if the
- * user cancels. Throws if the exchange fails. */
-export async function googleBridgeSignIn(): Promise<GoogleBridgeResult | null> {
-  const result = await WebBrowser.openAuthSessionAsync(GOOGLE_BRIDGE_URL, AUTH_REDIRECT);
-  if (result.type !== 'success' || !result.url) return null;
-  const frag = result.url.split('#')[1] || result.url.split('?')[1] || '';
-  const params = new URLSearchParams(frag);
-  const token = params.get('token') || '';
-  if (!token) throw new Error('Google sign-in did not complete.');
+export function parseGoogleBridgeUrl(url: string | null | undefined): GoogleBridgeResult | null {
+  if (!url) return null;
+  const hashPart = url.includes('#') ? url.slice(url.indexOf('#') + 1) : '';
+  const queryPart = url.includes('?') ? url.slice(url.indexOf('?') + 1).split('#')[0] : '';
+  const hashParams = new URLSearchParams(hashPart);
+  const queryParams = new URLSearchParams(queryPart);
+
+  const token = hashParams.get('token') || queryParams.get('token');
+  if (!token) return null;
+
+  const getParam = (k: string) => hashParams.get(k) || queryParams.get(k);
+
   let avatar: string | undefined;
   let city: string | undefined;
   let country: string | undefined;
-  const userB64 = params.get('user');
+  const userB64 = getParam('user');
   const atob = (globalThis as any).atob as ((s: string) => string) | undefined;
   if (userB64 && typeof atob === 'function') {
     try {
@@ -43,12 +45,24 @@ export async function googleBridgeSignIn(): Promise<GoogleBridgeResult | null> {
       /* optional extras */
     }
   }
+
   return {
     token,
-    name: params.get('name') || 'Driver',
-    email: params.get('email') || '',
+    name: getParam('name') || 'Driver',
+    email: getParam('email') || '',
     avatar,
     city,
     country,
   };
+}
+
+/** Opens the site's Google sign-in bridge in a secure browser tab and resolves
+ * the profile/token returned via the app's deep-link scheme. Returns null if the
+ * user cancels. Throws if the exchange fails. */
+export async function googleBridgeSignIn(): Promise<GoogleBridgeResult | null> {
+  const result = await WebBrowser.openAuthSessionAsync(GOOGLE_BRIDGE_URL, AUTH_REDIRECT);
+  if (result.type !== 'success' || !result.url) return null;
+  const parsed = parseGoogleBridgeUrl(result.url);
+  if (!parsed) throw new Error('Google sign-in did not complete.');
+  return parsed;
 }

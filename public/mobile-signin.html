@@ -59,7 +59,14 @@
         p.set('name', (d.user && d.user.name) || '');
         p.set('email', (d.user && d.user.email) || '');
         try { p.set('user', btoa(unescape(encodeURIComponent(JSON.stringify(d.user || {}))))); } catch (e) {}
-        window.location.href = 'godriving://auth#' + p.toString();
+                var redirectUrl = 'godriving://auth?' + p.toString() + '#' + p.toString();
+        window.location.href = redirectUrl;
+
+        setTimeout(function() {
+          setMsg('Tap below if you were not automatically returned to the app.');
+          document.getElementById('buttonWrap').innerHTML =
+            '<a href="' + redirectUrl + '" style="display:inline-block;background:#000;color:#fff;padding:12px 24px;border-radius:24px;text-decoration:none;font-weight:600;font-size:15px;">Open App</a>';
+        }, 1200);
       } catch (e) {
         setMsg('Sign-in failed. Please try again.');
         renderButton();
