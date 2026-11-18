@@ -1,13 +1,34 @@
-# GoDriving.xyz
+<img src="docs/portfolio/logo.png" alt="GoDriving logo" width="100">
 
-**Learn to drive by playing.** GoDriving is a gamified driver-education platform that
-teaches road signs and the highway code through games and puzzles, and connects new
-drivers with trusted local driving schools — starting in Kenya and growing across
-East Africa, Africa and beyond.
+# GoDriving
 
-Live: https://godriving.xyz
+*Learn to drive, the fun way.*
 
-## What's inside
+[Visit GoDriving](https://godriving.xyz/) · [GoFlying](https://goflying.xyz/) · [Repository guide](#repository-guide)
+
+## Idea
+
+Game-based practice for learner drivers, with Kenyan road signs and a path to local driving schools.
+
+## Overview
+
+GoDriving turns road signs and highway-code revision into short games and puzzles. Learners can practise before taking paid lessons or sitting a test.
+
+The school directory connects that practice with real instruction. GoDriving and GoFlying share the idea of learning through local, repeatable drills.
+
+## Screenshots
+
+**[GoDriving homepage](https://godriving.xyz/)**
+
+![GoDriving homepage](docs/portfolio/product.webp)
+
+**[Driving-test practice activities](https://godriving.xyz/)**
+
+![Driving-test practice activities](docs/portfolio/feature.webp)
+
+## Repository guide
+
+### What's inside
 
 - **Games & puzzles**
   - **Sign Library** – study every road sign with meanings (no login required)
@@ -20,7 +41,7 @@ Live: https://godriving.xyz
 - **Partner programme** – driving schools apply to join and share revenue
 - **Leaderboards** – overall XP plus per-game rankings
 
-## Tech stack
+### Tech stack
 
 | Layer     | Technology                                             |
 |-----------|--------------------------------------------------------|
@@ -28,7 +49,7 @@ Live: https://godriving.xyz
 | Backend   | Node.js + Express, PostgreSQL (`pg`), bcryptjs auth with session tokens |
 | Hosting   | IIS (static SPA + reverse proxy) on Windows, Node API as an nssm service |
 
-## Local development
+### Local development
 
 ```bash
 npm install
@@ -50,7 +71,7 @@ SITE_URL=https://godriving.xyz
 
 The API auto-creates all tables and seeds a starter set of driving schools on first run.
 
-## Production build
+### Production build
 
 ```bash
 npm run build      # outputs static site to ./build
@@ -60,7 +81,7 @@ Deploy the contents of `build/` (plus `web.config`) to the IIS site root and run
 `server.js` as a background service. `web.config` reverse-proxies `/api/*` to the
 Node API and serves the SPA for all other routes.
 
-## API overview
+### API overview
 
 | Method | Endpoint                | Description                        |
 |--------|-------------------------|------------------------------------|
@@ -75,7 +96,7 @@ Node API and serves the SPA for all other routes.
 | POST   | `/api/leads`            | Student enrollment request         |
 | GET    | `/api/stats`            | Public landing-page counters       |
 
-## Roadmap
+### Roadmap
 
 - More games (parking simulator, hazard perception, traffic-light reaction)
 - Localised content per country and Swahili language support
@@ -87,7 +108,7 @@ Node API and serves the SPA for all other routes.
 Built with ❤️ for safer roads across Africa.
 
 
-## Mobile App (React Native)
+### Mobile App (React Native)
 
 <img src="godriving-rn/assets/images/icon.png" alt="GoDriving app icon" width="72" align="left" />
 
