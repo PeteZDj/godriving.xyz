@@ -60,13 +60,14 @@
         p.set('email', (d.user && d.user.email) || '');
         try { p.set('user', btoa(unescape(encodeURIComponent(JSON.stringify(d.user || {}))))); } catch (e) {}
                 var redirectUrl = 'godriving://auth?' + p.toString() + '#' + p.toString();
-        window.location.href = redirectUrl;
-
-        setTimeout(function() {
-          setMsg('Tap below if you were not automatically returned to the app.');
-          document.getElementById('buttonWrap').innerHTML =
-            '<a href="' + redirectUrl + '" style="display:inline-block;background:#000;color:#fff;padding:12px 24px;border-radius:24px;text-decoration:none;font-weight:600;font-size:15px;">Open App</a>';
-        }, 1200);
+        if (!d.token || !d.user) throw new Error('No app session was returned.');
+        var returnLink = document.createElement('a');
+        returnLink.href = /Android/i.test(navigator.userAgent) ? 'intent://auth?' + p.toString() + '#Intent;scheme=godriving;package=xyz.godriving.rn;end' : redirectUrl;
+        returnLink.textContent = 'Open App';
+        returnLink.setAttribute('style','display:inline-block;background:#000;color:#fff;padding:12px 24px;border-radius:24px;text-decoration:none;font-weight:600');
+        document.getElementById('buttonWrap').replaceChildren(returnLink);
+        setMsg('Signed in. Tap Open App here to finish signing in.');
+        if (!/Android/i.test(navigator.userAgent)) window.location.href = redirectUrl;
       } catch (e) {
         setMsg('Sign-in failed. Please try again.');
         renderButton();
@@ -78,11 +79,10 @@
         setMsg('Loading Google…');
         return setTimeout(renderButton, 400);
       }
-      google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onCredential, ux_mode: 'popup' });
+      google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onCredential, use_fedcm_for_button: true });
       document.getElementById('buttonWrap').innerHTML = '';
       google.accounts.id.renderButton(document.getElementById('buttonWrap'),
         { theme: 'filled_blue', size: 'large', text: 'continue_with', shape: 'pill', width: 280 });
-      google.accounts.id.prompt();
     }
 
     window.addEventListener('load', function () { setTimeout(renderButton, 300); });
